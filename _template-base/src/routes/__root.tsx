@@ -8,6 +8,7 @@ import content from "@/content";
 import type { Lang } from "@/site-content";
 import { fetchLive, type LiveByLang } from "@/lib/live";
 import { buildSiteData, type SiteData } from "@/lib/site-data";
+import { IMAGE_CDN_FALLBACK_SCRIPT } from "@/lib/image-cdn";
 
 const { brand, theme, seo, structuredData, cfAnalyticsToken } = content;
 const defaultSeo = seo[brand.defaultLang];
@@ -63,6 +64,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang={brand.defaultLang}>
       <head>
         <HeadContent />
+        {/* A failed Cloudflare-resized image falls back to Supabase (T-0291). */}
+        <script dangerouslySetInnerHTML={{ __html: IMAGE_CDN_FALLBACK_SCRIPT }} />
         <style dangerouslySetInnerHTML={{ __html: THEME_STYLE }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
         {cfAnalyticsToken && (
