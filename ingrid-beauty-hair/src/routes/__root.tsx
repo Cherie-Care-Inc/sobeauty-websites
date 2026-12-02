@@ -10,6 +10,7 @@ import {
 
 import appCss from "../styles.css?url";
 import ingridLogoImg from "@/assets/ingrid-logo.jpeg";
+import { IMAGE_CDN_FALLBACK_SCRIPT } from "@/lib/image-cdn";
 
 const LOGO_URL = ingridLogoImg;
 
@@ -138,6 +139,8 @@ function RootShell({ children }: { children: React.ReactNode }) {
     <html lang="fr">
       <head>
         <HeadContent />
+        {/* A failed Cloudflare-resized image falls back to Supabase (T-0291). */}
+        <script dangerouslySetInnerHTML={{ __html: IMAGE_CDN_FALLBACK_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }}
