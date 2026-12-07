@@ -1,7 +1,7 @@
 import type { SiteContent } from "./site-content";
 
 /**
- * Sample content — Maison Prodige Beauty.
+ * Sample content, Maison Prodige Beauty.
  *
  * This is the reference example the build script overwrites per client.
  * It reproduces the original hardcoded maison-prodige template 1:1 so the
@@ -13,6 +13,7 @@ const content: SiteContent = {
     displayParts: ["Maison", "Prodige"],
     initial: "M",
     slug: "maison-prodige",
+    siteUrl: "https://maison-prodige.sobeauty.business",
     logoUrl: "",
     bookingUrl: "https://book.sobeauty.business/maison-prodige",
     schemaType: "HairSalon",
@@ -62,7 +63,7 @@ const content: SiteContent = {
         title1: "Sublimez",
         title2: "votre beauté",
         title3: " avec soin.",
-        desc: "Maison Prodige Beauty — Fally Christelle Kongo, coiffeuse passionnée depuis 7 ans. Tresses, perruques, tissage et nattes collées à Chevilly-Larue ou à domicile, à 20 minutes de Paris.",
+        desc: "Maison Prodige Beauty, Fally Christelle Kongo, coiffeuse passionnée depuis 7 ans. Tresses, perruques, tissage et nattes collées à Chevilly-Larue ou à domicile, à 20 minutes de Paris.",
         bookNow: "Réserver maintenant",
         discover: "Découvrir",
         happy: "Clientes ravies",
@@ -91,10 +92,10 @@ const content: SiteContent = {
         desc: "Créative et profondément passionnée par la coiffure, faire rayonner chaque cliente est ma plus grande joie. Depuis 7 ans, je maîtrise toutes les techniques capillaires : tresses, tissage, pose de perruque, nattes collées et bien plus encore. Je vous accueille à domicile à Chevilly-Larue ou me déplace chez vous, à 20 minutes de Paris.",
         bullets: [
           "À l'écoute de vos envies pour un résultat qui vous ressemble",
-          "Créative — j'adapte chaque coiffure à votre style et vos cheveux",
-          "Soignée et précise — chaque prestation est réalisée avec le plus grand soin",
+          "Créative, j'adapte chaque coiffure à votre style et vos cheveux",
+          "Soignée et précise, chaque prestation est réalisée avec le plus grand soin",
         ],
-        sign: "Je vous attends — Fally",
+        sign: "Je vous attends, Fally",
         cta: "Prendre rendez-vous",
         experienceValue: "7",
         experience: "ans d'expérience",
@@ -106,7 +107,7 @@ const content: SiteContent = {
         title3: " rayonner.",
         items: [
           { label: "Écoute", text: "Je prends le temps de comprendre vos envies et votre style pour créer une coiffure qui vous ressemble vraiment." },
-          { label: "Créativité", text: "Passionnée et créative, j'aime proposer des styles qui subliment chaque cliente — du plus classique au plus audacieux." },
+          { label: "Créativité", text: "Passionnée et créative, j'aime proposer des styles qui subliment chaque cliente, du plus classique au plus audacieux." },
           { label: "Soin", text: "Je travaille avec minutie et respect de votre cheveu. Chaque prestation est réalisée avec le plus grand soin pour un résultat impeccable." },
         ],
       },
@@ -134,7 +135,7 @@ const content: SiteContent = {
         title1: "Elevate",
         title2: "your beauty",
         title3: " with care.",
-        desc: "Maison Prodige Beauty — Fally Christelle Kongo, passionate hairdresser for 7 years. Braids, wigs, weaves and glue braids in Chevilly-Larue or at your home, 20 minutes from Paris.",
+        desc: "Maison Prodige Beauty, Fally Christelle Kongo, passionate hairdresser for 7 years. Braids, wigs, weaves and glue braids in Chevilly-Larue or at your home, 20 minutes from Paris.",
         bookNow: "Book now",
         discover: "Discover",
         happy: "Happy clients",
@@ -163,10 +164,10 @@ const content: SiteContent = {
         desc: "Creative and deeply passionate about hairdressing, making every client shine is my greatest joy. For 7 years, I have mastered all hair techniques: braids, weaves, wig placements, glue braids and much more. I welcome you at my home in Chevilly-Larue or come to you, 20 minutes from Paris.",
         bullets: [
           "I listen to understand exactly the style you want",
-          "Creative — I adapt every style to your hair and personality",
-          "Precise and careful — every service is delivered with the greatest care",
+          "Creative, I adapt every style to your hair and personality",
+          "Precise and careful, every service is delivered with the greatest care",
         ],
-        sign: "I'm waiting for you — Fally",
+        sign: "I'm waiting for you, Fally",
         cta: "Book an appointment",
         experienceValue: "7",
         experience: "years of experience",
@@ -178,7 +179,7 @@ const content: SiteContent = {
         title3: " shine.",
         items: [
           { label: "Listening", text: "I take the time to understand your desires and your style to create a hairstyle that truly reflects who you are." },
-          { label: "Creativity", text: "Passionate and creative, I love proposing styles that enhance every client — from the most classic to the most daring." },
+          { label: "Creativity", text: "Passionate and creative, I love proposing styles that enhance every client, from the most classic to the most daring." },
           { label: "Care", text: "I work with precision and respect for your hair. Every service is delivered with the greatest care for an impeccable result." },
         ],
       },
@@ -274,7 +275,7 @@ const content: SiteContent = {
       note: "Je vous accueille à domicile à Chevilly-Larue ou me déplace chez vous à 20 minutes de Paris. Langues parlées : Français.",
     },
     en: {
-      intro: "Book online in seconds or contact me directly — I'm happy to help.",
+      intro: "Book online in seconds or contact me directly, I'm happy to help.",
       policy: [
         "Please contact me at least 24 hours in advance to cancel or reschedule.",
         "For longer services (3h+), a deposit may be required at the time of booking.",
@@ -305,7 +306,7 @@ const content: SiteContent = {
         labelAddress: "Adresse",
         socialsLine: "",
         policyTitle: "Politique d'annulation",
-        signature: "— Fally",
+        signature: "Fally",
       },
     },
     en: {
@@ -315,7 +316,7 @@ const content: SiteContent = {
         titleAccent: "& pricing",
         subtitle: "All my services and their pricing in one place.",
         infoTitle: "Good to know",
-        infoText: "I welcome you at my home at 1 Square Martorell, 94550 Chevilly-Larue, or come to you within 20 minutes of Paris. All services are available — contact me for a personalised quote.",
+        infoText: "I welcome you at my home at 1 Square Martorell, 94550 Chevilly-Larue, or come to you within 20 minutes of Paris. All services are available, contact me for a personalised quote.",
         depositLine: "",
       },
       contact: {
@@ -327,7 +328,7 @@ const content: SiteContent = {
         labelAddress: "Address",
         socialsLine: "",
         policyTitle: "Cancellation policy",
-        signature: "— Fally",
+        signature: "Fally",
       },
     },
   },
@@ -340,7 +341,7 @@ const content: SiteContent = {
       },
       contact: {
         title: "Contact & Réservation - Maison Prodige Beauty",
-        description: "Contactez Fally Christelle Kongo — Maison Prodige Beauty à Chevilly-Larue (94550). Téléphone, email, adresse. Service à domicile, 20 min de Paris.",
+        description: "Contactez Fally Christelle Kongo, Maison Prodige Beauty à Chevilly-Larue (94550). Téléphone, email, adresse. Service à domicile, 20 min de Paris.",
       },
     },
     en: {
@@ -350,7 +351,7 @@ const content: SiteContent = {
       },
       contact: {
         title: "Contact & Booking - Maison Prodige Beauty",
-        description: "Contact Fally Christelle Kongo — Maison Prodige Beauty in Chevilly-Larue (94550). Phone, email, address. Home service, 20 minutes from Paris.",
+        description: "Contact Fally Christelle Kongo, Maison Prodige Beauty in Chevilly-Larue (94550). Phone, email, address. Home service, 20 minutes from Paris.",
       },
     },
   },
@@ -359,12 +360,12 @@ const content: SiteContent = {
     fr: {
       title: "Maison Prodige Beauty · Tresses & Coiffure à Chevilly-Larue (94)",
       description:
-        "Fally Christelle Kongo — Coiffeuse passionnée depuis 7 ans à Chevilly-Larue. Tresses, pose de perruque, tissage, nattes collées. Service à domicile, à 20 minutes de Paris. Réservez en ligne.",
+        "Fally Christelle Kongo, coiffeuse passionnée depuis 7 ans à Chevilly-Larue. Tresses, pose de perruque, tissage, nattes collées. Service à domicile, à 20 minutes de Paris. Réservez en ligne.",
     },
     en: {
       title: "Maison Prodige Beauty · Braids & Hairstyling in Chevilly-Larue (94)",
       description:
-        "Fally Christelle Kongo — passionate hairdresser for 7 years in Chevilly-Larue. Braids, wig placement, weaves, glue braids. Home service, 20 minutes from Paris. Book online.",
+        "Fally Christelle Kongo, passionate hairdresser for 7 years in Chevilly-Larue. Braids, wig placement, weaves, glue braids. Home service, 20 minutes from Paris. Book online.",
     },
   },
 

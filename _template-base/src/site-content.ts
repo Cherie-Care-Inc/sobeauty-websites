@@ -199,7 +199,10 @@ export interface SiteContent {
     displayParts: [string, string];
     initial: string;              // "M"
     slug: string;                 // site slug (brand name)
+    siteUrl?: string;             // https://<slug>.sobeauty.business, the live host (canonical, og:url, sitemap)
+    noindex?: boolean;            // true on a preview build: robots noindex, robots.txt disallows all
     logoUrl: string;              // "" => wordmark fallback
+    logoMono?: boolean;           // true => single-colour logo: invert it (to white) on dark bands
     bookingUrl: string;           // https://book.sobeauty.business/<booking-slug>
     shopUrl: string;              // booking page, shop tab ("" when no products)
     whatsappUrl: string;          // https://wa.me/<digits> ("" when no number)
