@@ -2,21 +2,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import content from "@/content";
 import layout from "@/layout";
 import { useSite } from "./__root";
+import { headFor } from "@/lib/site-head";
 
 const { brand } = content;
 
 export const Route = createFileRoute("/")({
   component: HomePage,
-  head: () => ({
-    meta: [
-      { title: content.seo[brand.defaultLang].title },
-      { name: "description", content: content.seo[brand.defaultLang].description },
-      { property: "og:title", content: content.seo[brand.defaultLang].title },
-      { property: "og:description", content: content.seo[brand.defaultLang].description },
-      { property: "og:url", content: "/" },
-    ],
-    links: [{ rel: "canonical", href: "/" }],
-  }),
+  head: () =>
+    headFor("/", content.seo[brand.defaultLang].title, content.seo[brand.defaultLang].description),
 });
 
 function HomePage() {

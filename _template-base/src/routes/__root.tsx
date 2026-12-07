@@ -9,9 +9,11 @@ import type { Lang } from "@/site-content";
 import { fetchLive, type LiveByLang } from "@/lib/live";
 import { buildSiteData, type SiteData } from "@/lib/site-data";
 import { IMAGE_CDN_FALLBACK_SCRIPT } from "@/lib/image-cdn";
+import { cleanTitle } from "@/lib/seo";
+import { STRUCTURED_DATA } from "@/lib/site-head";
 
-const { brand, theme, seo, structuredData, cfAnalyticsToken } = content;
-const defaultSeo = seo[brand.defaultLang];
+const { brand, theme, seo, cfAnalyticsToken } = content;
+const defaultSeo = { ...seo[brand.defaultLang], title: cleanTitle(seo[brand.defaultLang].title) };
 
 // Design tokens on :root — the one place the brand look enters the CSS.
 const THEME_STYLE = `:root{--bg:${theme.bg};--fg:${theme.fg};--surface:${theme.surface};--surface-2:${theme.surface2};--muted-fg:${theme.mutedFg};--border:${theme.border};--accent:${theme.accent};--accent-fg:${theme.accentFg};--accent-soft:${theme.accentSoft};--hero-bg:${theme.heroBg};--hero-fg:${theme.heroFg};--hero-muted:${theme.heroMuted};--font-display:${theme.fontDisplay};--font-body:${theme.fontBody};--radius:${theme.radius};}`;
@@ -67,7 +69,7 @@ function RootShell({ children }: { children: React.ReactNode }) {
         {/* A failed Cloudflare-resized image falls back to Supabase (T-0291). */}
         <script dangerouslySetInnerHTML={{ __html: IMAGE_CDN_FALLBACK_SCRIPT }} />
         <style dangerouslySetInnerHTML={{ __html: THEME_STYLE }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: structuredData }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: STRUCTURED_DATA }} />
         {cfAnalyticsToken && (
           <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={`{"token":"${cfAnalyticsToken}"}`} />
         )}

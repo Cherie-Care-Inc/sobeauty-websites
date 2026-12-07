@@ -31,10 +31,10 @@ import type { CategoryKey, DayHours, Lang, PageCopy, Product, Review, ServiceGro
 import { TEMPLATES, FONTS, DEFAULT_TEMPLATE, isTemplateKey } from "../_schema/templates";
 import { LABELS } from "./labels";
 import { contrast, ensureContrast, normalizeHex, onColor, softOf, luminance, mix } from "./color";
+import { BASE_DOMAIN, clean, cleanList, brandSeo, cleanTitle, defaultTitle, httpUrl, liveHost, previewHost } from "./hygiene";
 
 const REPO = join(import.meta.dir, "..");
 const TEMPLATE = join(REPO, "_template-base");
-const BASE_DOMAIN = "sobeauty.business";
 const API_BASE = "https://api.cherie.care/functions/v1";
 const CREDIT = { label: "SoBeauty", url: "https://sobeauty.business", logoUrl: "https://sobeauty.business/lovable-uploads/c7fadc4d-63e3-4259-9348-e54ad2da526f.png" };
 
@@ -116,11 +116,7 @@ interface Brief {
 function die(msg: string): never { console.error(`❌  ${msg}`); process.exit(1); }
 const warn = (msg: string) => console.warn(`⚠️   ${msg}`);
 
-/** Copy hygiene: no em/en dash, no doubled spaces, trimmed. */
-const clean = (s: unknown): string => String(s ?? "")
-  .replace(/\s*[—–]\s*/g, ", ").replace(/,\s*,/g, ", ").replace(/\s*,\s*([.!?])/g, "$1")
-  .replace(/[ \t]+/g, " ").replace(/\s+([,.;:!?])/g, "$1").trim();
-const cleanList = (xs: unknown): string[] => (Array.isArray(xs) ? xs.map(clean).filter(Boolean) : []);
+// Copy hygiene (clean, cleanList, cleanTitle) lives in ./hygiene.ts.
 /**
  * The third part of a split title carries its own spacing: " vos cheveux." keeps
  * its leading space, "." sticks to the word, "?" gets the French narrow space.
@@ -226,7 +222,7 @@ function resolveTheme(b: Brief, template: TemplateKey): ThemeTokens {
 // Assemble SiteContent
 // ─────────────────────────────────────────────────────────────────────────────
 
-function buildStructuredData(b: Brief, c: SiteContent, host: string): string {
+function buildStructuredData(b: Brief, c: SiteContent): string {
   const ct = b.contact;
   const lang = c.brand.defaultLang;
   const hours = (b.hours ?? []).filter((h) => h.ranges.length).map((h) => ({
@@ -239,12 +235,13 @@ function buildStructuredData(b: Brief, c: SiteContent, host: string): string {
     "@type": c.brand.schemaType,
     name: b.brand_name,
     description: c.seo[lang].description,
-    url: `https://${host}`,
+    url: c.brand.siteUrl,
     telephone: ct.phone_tel || undefined,
     email: ct.email || undefined,
     address: ct.address ? { "@type": "PostalAddress", streetAddress: ct.address, addressLocality: ct.city, postalCode: ct.postal_code ?? "" } : undefined,
-    image: b.logo_url || b.images.hero_url || undefined,
-    logo: b.logo_url || undefined,
+    // Only http(s) URLs; the site hero (absolute) is added at render time when this is empty.
+    image: httpUrl(b.logo_url) || httpUrl(b.images.hero_url) || undefined,
+    logo: httpUrl(b.logo_url) || undefined,
     sameAs: [ct.instagram, ct.tiktok, ct.facebook, ct.snapchat].filter(Boolean),
     founder: { "@type": "Person", name: b.professional_name },
     ...(hours.length ? { openingHoursSpecification: hours } : {}),
@@ -252,7 +249,7 @@ function buildStructuredData(b: Brief, c: SiteContent, host: string): string {
   });
 }
 
-function assemble(b: Brief, host: string, template: TemplateKey, category: CategoryKey, files: SiteContent["assets"]) {
+function assemble(b: Brief, preview: boolean, template: TemplateKey, category: CategoryKey, files: SiteContent["assets"]) {
   const langs = (b.langs?.length ? b.langs : ["fr"]) as Lang[];
   const defaultLang = (b.default_lang && langs.includes(b.default_lang) ? b.default_lang : langs[0]) as Lang;
   const firstName = clean(b.first_name ?? b.professional_name.trim().split(/\s+/)[0]);
@@ -339,7 +336,7 @@ function assemble(b: Brief, host: string, template: TemplateKey, category: Categ
     for (const [k, v] of Object.entries({ ...i18n[lang].hero, ...i18n[lang].about, tagline: i18n[lang].footer.tagline, offer: i18n[lang].offer })) if (typeof v === "string") assertClean(`copy.${lang}.${k}`, v);
     services[lang] = menu;
     contactPage[lang] = { intro: clean(c.contact?.intro), policy: cleanList(c.contact?.policy).slice(0, 4), ...(c.contact?.note ? { note: clean(c.contact.note) } : {}) };
-    seo[lang] = b.seo?.[lang] ? { title: clean(b.seo[lang]!.title), description: clean(b.seo[lang]!.description) } : { title: `${b.brand_name}${b.contact.city ? ` · ${b.contact.city}` : ""}`, description: heroDesc.slice(0, 160) };
+    seo[lang] = b.seo?.[lang] ? { title: cleanTitle(b.seo[lang]!.title), description: clean(b.seo[lang]!.description) } : { title: defaultTitle(b.brand_name, b.contact.city), description: heroDesc.slice(0, 160) };
     const infoParts = [L.modeInfo[mode], b.contact.location_hint ? `${clean(b.contact.location_hint)}.` : ""].filter(Boolean);
     const socialNames = [b.contact.instagram && "Instagram", b.contact.tiktok && "TikTok", b.contact.facebook && "Facebook", b.contact.snapchat && "Snapchat"].filter(Boolean) as string[];
     pages[lang] = {
@@ -352,8 +349,8 @@ function assemble(b: Brief, host: string, template: TemplateKey, category: Categ
       },
     };
     seoPages[lang] = {
-      services: { title: `${b.brand_name} · ${L.sub.menuWord}`, description: L.sub.svcSubtitle },
-      contact: { title: `${b.brand_name} · ${L.nav.contact}`, description: contactPage[lang].intro || heroDesc.slice(0, 160) },
+      services: { title: cleanTitle(`${b.brand_name} · ${L.sub.menuWord}`), description: L.sub.svcSubtitle },
+      contact: { title: cleanTitle(`${b.brand_name} · ${L.nav.contact}`), description: contactPage[lang].intro || heroDesc.slice(0, 160) },
     };
   }
 
@@ -362,6 +359,8 @@ function assemble(b: Brief, host: string, template: TemplateKey, category: Categ
     template, category,
     brand: {
       name: clean(b.brand_name), displayParts, initial: b.brand_name.trim()[0].toUpperCase(), slug: b.slug,
+      // Always the live host: the member site is its own canonical, a preview is never indexed.
+      ...brandSeo(b.slug, preview),
       logoUrl: b.logo_url ?? "", bookingUrl, shopUrl: b.shop_url ?? (products.length ? `${bookingUrl}${bookingUrl.includes("?") ? "&" : "?"}tab=boutique` : ""),
       whatsappButton: b.whatsapp_button ?? false,
       whatsappUrl, schemaType: schemaTypeFor(category, b.schema_type), defaultLang, langs,
@@ -381,7 +380,7 @@ function assemble(b: Brief, host: string, template: TemplateKey, category: Categ
     i18n, services, contactPage, pages, seo, seoPages,
     structuredData: "",
   };
-  content.structuredData = buildStructuredData(b, content, host);
+  content.structuredData = buildStructuredData(b, content);
   return content;
 }
 
@@ -434,7 +433,7 @@ const category = inferCategory(brief);
 const template: TemplateKey = isTemplateKey(brief.template) ? brief.template : DEFAULT_TEMPLATE[category];
 
 const preview = flags.has("--preview");
-const host = preview ? `${brief.slug}-preview.${BASE_DOMAIN}` : `${brief.slug}.${BASE_DOMAIN}`;
+const host = preview ? previewHost(brief.slug) : liveHost(brief.slug);
 const dir = outDir ? (outDir.startsWith("/") ? outDir : join(process.cwd(), outDir)) : join(REPO, brief.slug);
 
 console.log(`\n🏗  Building ${brief.brand_name} → ${host}  [${template} · ${category}]\n`);
@@ -477,7 +476,7 @@ writeFileSync(join(dir, "src/assets/generated-images.ts"),
   `export const galleryImgs: string[] = [${galNames.join(", ")}];\n`);
 
 // 3. content.ts + layout.ts
-const content = assemble(brief, host, template, category, files);
+const content = assemble(brief, preview, template, category, files);
 writeFileSync(join(dir, "src/content.ts"),
   `// GENERATED by build-from-brief.ts — do not edit by hand.\n` +
   `import type { SiteContent } from "./site-content";\n\n` +
